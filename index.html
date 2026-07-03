@@ -3,85 +3,176 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ระบบเก็บข้อมูลตาราง</title>
+    <title>ระบบจัดการและค้นหาข้อมูลตาราง</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
-<body class="bg-gray-100 p-8">
+<body class="bg-slate-50 min-h-screen p-4 md:p-8">
 
-    <div class="max-w-4xl mx-auto bg-white p-6 rounded-lg shadow-md">
-        <h1 class="text-2xl font-bold mb-6 text-gray-800 text-center">📊 ระบบบันทึกข้อมูลตาราง</h1>
+    <div class="max-w-6xl mx-auto bg-white p-6 rounded-2xl shadow-xl border border-gray-100">
+        <div class="text-center mb-8">
+            <h1 class="text-3xl font-extrabold text-slate-800 mb-2">📊 ระบบบันทึกและค้นหาข้อมูลอัจฉริยะ</h1>
+            <p class="text-gray-500 text-sm">บันทึกข้อมูลได้ละเอียดขึ้น พร้อมระบบค้นหาแบบ Real-time</p>
+        </div>
         
-        <form id="dataForm" class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-            <input type="text" id="nameInput" placeholder="ชื่อ-นามสกุล" required class="p-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
-            <input type="number" id="ageInput" placeholder="อายุ" required class="p-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
-            <input type="email" id="emailInput" placeholder="อีเมล" required class="p-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
-            <button type="submit" class="md:col-span-3 bg-blue-600 text-white p-2 rounded-md hover:bg-blue-700 transition">➕ เพิ่มข้อมูล</button>
-        </form>
+        <div class="bg-slate-100 p-5 rounded-xl mb-8">
+            <h2 class="text-lg font-semibold text-slate-700 mb-4"><i class="fa-solid fa-plus-circle mr-2 text-blue-500"></i>เพิ่มข้อมูลใหม่</h2>
+            <form id="dataForm" class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div>
+                    <label class="block text-xs font-bold text-gray-600 mb-1">ชื่อ-นามสกุล</label>
+                    <input type="text" id="nameInput" required class="w-full p-2.5 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-600 mb-1">เบอร์โทรศัพท์</label>
+                    <input type="tel" id="phoneInput" required class="w-full p-2.5 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none text-sm" placeholder="08X-XXXXXXX">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-600 mb-1">อีเมล</label>
+                    <input type="email" id="emailInput" required class="w-full p-2.5 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-600 mb-1">ประเภท/แผนก</label>
+                    <select id="categoryInput" class="w-full p-2.5 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none text-sm bg-white">
+                        <option value="ทั่วไป">ทั่วไป</option>
+                        <option value="ลูกค้า">ลูกค้า</option>
+                        <option value="พนักงาน">พนักงาน</option>
+                        <option value="VIP">VIP</option>
+                    </select>
+                </div>
+                <div class="md:col-span-4">
+                    <label class="block text-xs font-bold text-gray-600 mb-1">รายละเอียดเพิ่มเติม / หมายเหตุ</label>
+                    <input type="text" id="notesInput" class="w-full p-2.5 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none text-sm" placeholder="ระบุข้อมูลเพิ่มเติมระบุที่นี่...">
+                </div>
+                <button type="submit" class="md:col-span-4 bg-blue-600 text-white font-medium p-2.5 rounded-lg hover:bg-blue-700 transition flex items-center justify-center gap-2 shadow-md">
+                    <i class="fa-solid fa-save"></i> บันทึกข้อมูล
+                </button>
+            </form>
+        </div>
 
-        <div class="overflow-x-auto">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+            <h2 class="text-xl font-bold text-slate-700">📋 รายการข้อมูลทั้งหมด</h2>
+            <div class="relative w-full md:w-80">
+                <span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-gray-400">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </span>
+                <input type="text" id="searchInput" placeholder="พิมพ์เพื่อค้นหา (ชื่อ, เบอร์, อีเมล, ประเภท)..." class="w-full pl-10 pr-4 py-2 border rounded-xl focus:ring-2 focus:ring-blue-400 focus:outline-none text-sm shadow-sm">
+            </div>
+        </div>
+
+        <div class="overflow-x-auto border rounded-xl shadow-inner bg-white">
             <table class="w-full text-left border-collapse">
                 <thead>
-                    <tr class="bg-gray-200 text-gray-700">
-                        <th class="p-3 border-b">ชื่อ-นามสกุล</th>
-                        <th class="p-3 border-b">อายุ</th>
-                        <th class="p-3 border-b">อีเมล</th>
-                        <th class="p-3 border-b text-center">จัดการ</th>
+                    <tr class="bg-slate-800 text-white text-sm">
+                        <th class="p-3.5 border-b font-medium">ชื่อ-นามสกุล</th>
+                        <th class="p-3.5 border-b font-medium">เบอร์โทรศัพท์</th>
+                        <th class="p-3.5 border-b font-medium">อีเมล</th>
+                        <th class="p-3.5 border-b font-medium text-center">ประเภท</th>
+                        <th class="p-3.5 border-b font-medium">หมายเหตุ</th>
+                        <th class="p-3.5 border-b font-medium text-center">จัดการ</th>
                     </tr>
                 </thead>
-                <tbody id="tableBody" class="text-gray-600">
+                <tbody id="tableBody" class="text-gray-600 text-sm divide-y divide-gray-100">
                     </tbody>
             </table>
+            <div id="noDataMessage" class="hidden text-center py-8 text-gray-400">
+                <i class="fa-solid fa-folder-open text-3xl mb-2 block"></i> ไม่พบข้อมูลที่ค้นหา
+            </div>
         </div>
     </div>
 
     <script>
         const dataForm = document.getElementById('dataForm');
         const tableBody = document.getElementById('tableBody');
+        const searchInput = document.getElementById('searchInput');
+        const noDataMessage = document.getElementById('noDataMessage');
 
-        // โหลดข้อมูลจาก LocalStorage เมื่อเปิดหน้าเว็บ
-        let dataList = JSON.parse(localStorage.getItem('webData')) || [];
+        // ดึงข้อมูลจาก LocalStorage
+        let dataList = JSON.parse(localStorage.getItem('webDetailedData')) || [];
 
-        function renderTable() {
+        // ฟังก์ชันแสดงผลตาราง (รองรับการกรองข้อมูล)
+        function renderTable(searchTerm = '') {
             tableBody.innerHTML = '';
-            dataList.forEach((item, index) => {
+            let filteredList = dataList.filter(item => {
+                const searchLower = searchTerm.toLowerCase();
+                return (
+                    item.name.toLowerCase().includes(searchLower) ||
+                    item.phone.includes(searchLower) ||
+                    item.email.toLowerCase().includes(searchLower) ||
+                    item.category.includes(searchLower) ||
+                    (item.notes && item.notes.toLowerCase().includes(searchLower))
+                );
+            });
+
+            if (filteredList.length === 0) {
+                noDataMessage.classList.remove('hidden');
+            } else {
+                noDataMessage.classList.add('hidden');
+            }
+
+            filteredList.forEach((item, index) => {
+                // หาค่า Index จริงในอาเรย์หลัก เพื่อเวลาลบจะได้ลบถูกคน
+                const actualIndex = dataList.indexOf(item);
+                
+                // ตกแต่งสีป้ายประเภท (Badge)
+                let badgeColor = "bg-gray-100 text-gray-800";
+                if(item.category === "ลูกค้า") badgeColor = "bg-green-100 text-green-800";
+                if(item.category === "พนักงาน") badgeColor = "bg-purple-100 text-purple-800";
+                if(item.category === "VIP") badgeColor = "bg-amber-100 text-amber-800 font-bold";
+
                 const row = document.createElement('tr');
-                row.className = 'border-b hover:bg-gray-50';
+                row.className = 'hover:bg-slate-50 transition duration-150';
                 row.innerHTML = `
-                    <td class="p-3">${item.name}</td>
-                    <td class="p-3">${item.age}</td>
-                    <td class="p-3">${item.email}</td>
-                    <td class="p-3 text-center">
-                        <button onclick="deleteData(${index})" class="bg-red-500 text-white px-2 py-1 rounded-md text-sm hover:bg-red-600 transition">ลบ</button>
+                    <td class="p-3.5 font-medium text-slate-800">${item.name}</td>
+                    <td class="p-3.5">${item.phone}</td>
+                    <td class="p-3.5 text-gray-500">${item.email}</td>
+                    <td class="p-3.5 text-center">
+                        <span class="px-2.5 py-1 rounded-full text-xs ${badgeColor}">${item.category}</span>
+                    </td>
+                    <td class="p-3.5 text-gray-400 italic">${item.notes || '-'}</td>
+                    <td class="p-3.5 text-center w-24">
+                        <button onclick="deleteData(${actualIndex})" class="text-red-500 hover:text-red-700 p-1.5 rounded-lg hover:bg-red-50 transition">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
                     </td>
                 `;
                 tableBody.appendChild(row);
             });
         }
 
-        // ฟังก์ชันเพิ่มข้อมูล
+        // ฟังก์ชันบันทึกข้อมูลใหม่
         dataForm.addEventListener('submit', (e) => {
             e.preventDefault();
             const newItem = {
                 name: document.getElementById('nameInput').value,
-                age: document.getElementById('ageInput').value,
-                email: document.getElementById('emailInput').value
+                phone: document.getElementById('phoneInput').value,
+                email: document.getElementById('emailInput').value,
+                category: document.getElementById('categoryInput').value,
+                notes: document.getElementById('notesInput').value
             };
+            
             dataList.push(newItem);
-            localStorage.setItem('webData', JSON.stringify(dataList));
-            renderTable();
+            localStorage.setItem('webDetailedData', JSON.stringify(dataList));
+            
+            // รีเซ็ตฟอร์มและแสดงตารางใหม่
             dataForm.reset();
+            renderTable(searchInput.value);
         });
 
         // ฟังก์ชันลบข้อมูล
         window.deleteData = function(index) {
-            if(confirm('คุณแน่ใจใช่ไหมว่าจะลบข้อมูลนี้?')) {
+            if(confirm('คุณต้องการลบข้อมูลนี้ใช่หรือไม่?')) {
                 dataList.splice(index, 1);
-                localStorage.setItem('webData', JSON.stringify(dataList));
-                renderTable();
+                localStorage.setItem('webDetailedData', JSON.stringify(dataList));
+                renderTable(searchInput.value);
             }
         }
 
-        // แสดงผลตารางครั้งแรก
+        // ตรวจจับการพิมพ์ในช่องค้นหา (Real-time Search)
+        searchInput.addEventListener('input', (e) => {
+            renderTable(e.target.value);
+        });
+
+        // แสดงตารางตอนโหลดหน้าเว็บครั้งแรก
         renderTable();
     </script>
 </body>
